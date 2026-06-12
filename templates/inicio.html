@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiu Cosmetics - Início</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f4f6fa;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Barra Lateral */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #001f6b;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 35px 0;
+        }
+
+        .logo-area {
+            padding: 0 25px;
+        }
+
+        .logo-area h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 35px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 20px;
+        }
+
+
+.nav-item {
+    display: block;
+    padding: 16px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #b7c8ff;
+    font-weight: 600;
+    transition: .3s;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+        .nav-item:hover,
+        .nav-item.active {
+            background: #1565ff;
+            color: white;
+        }
+
+        .logout-btn {
+            margin: 20px;
+            padding: 15px;
+            background: #1565ff;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background-color: #0052cc;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            margin-left: 260px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        /* Cabeçalho Superior */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+.page-title h2 {
+    color: #002266;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.page-title p {
+    color: #666;
+    font-size: 14px;
+}
+
+        /* Perfil Admin */
+.admin-profile {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    background: #1565ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.profile-info .name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #002266;
+}
+
+.profile-info .role {
+    font-size: 12px;
+    color: #666;
+}
+
+        /* Banner de Boas-vindas */
+.welcome-banner {
+    background: linear-gradient(135deg, #002266 0%, #0044cc 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,34,102,.15);
+}
+
+.welcome-banner h3 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    color: #c7d6ff;
+    max-width: 700px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+        /* Seção de Atalhos */
+.section-title {
+    color: #002266;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+    .hub-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.03);
+    min-height: 240px;
+}
+
+        .hub-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 34, 102, 0.08);
+            border-color: #ccd9ff;
+        }
+
+
+
+.hub-card-title {
+    color: #002266;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+.hub-card-desc {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+
+.hub-card-action {
+    color: #0066ff;
+    font-size: 14px;
+    font-weight: 700;
+}
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="logo-area">
+                <h1>JIU<br>COSMETICS</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('inicio') }}" class="nav-item active">Início</a></li>
+                    <li><a href="{{ url_for('dashboard') }}" class="nav-item">Dashboard</a></li>
+                    <li><a href="{{ url_for('cadastrar_produto') }}" class="nav-item">Cadastrar produtos</a></li>
+                    <li><a href="{{ url_for('clientes') }}" class="nav-item">Cadastrar clientes</a></li>
+                    <li><a href="{{ url_for('vendas') }}" class="nav-item">Cadastrar vendas</a></li>
+                    <li><a href="{{ url_for('visualizar_produtos') }}" class="nav-item">Visualizar produtos </a></li>
+                </ul>
+            </nav>
+        </div>
+        <a href="#" class="logout-btn">Sair</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header-top">
+            <div class="page-title">
+                <h2>Página Inicial</h2>
+                <p>Bem-vindo ao sistema de gerenciamento interno</p>
+            </div>
+            <div class="admin-profile">
+                <div class="avatar">JP</div>
+                <div class="profile-info">
+                    <div class="name">João Paulo</div>
+                    <div class="role">Administrador</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <h3>Olá!</h3>
+            <p>O ecossistema Jiu Cosmetics está operacional. Utilize os atalhos abaixo ou a barra de navegação lateral
+                para gerenciar as tabelas e monitorar os fluxos do banco de dados.</p>
+        </section>
+
+        <h4 class="section-title">Acesso Rápido às Tabelas</h4>
+        <section class="hub-grid">
+
+            <a href="#" class="hub-card">
+                <div>
+                    <h4 class="hub-card-title">Dashboard</h4>
+                    <p class="hub-card-desc">Visualize os gráficos de faturamento, faturamento total, quantidade de
+                        itens em estoque e kpis de crescimento.</p>
+                </div>
+                <span class="hub-card-action">Acessar painel &rarr;</span>
+            </a>
+
+            <a href="#" class="hub-card">
+                <div>
+                    <h4 class="hub-card-title">Produtos</h4>
+                    <p class="hub-card-desc">Cadastre novos cosméticos, edite preços, descrições detalhadas e modifique
+                        as quantidades do inventário.</p>
+                </div>
+                <span class="hub-card-action">Gerenciar estoque &rarr;</span>
+            </a>
+
+            <a href="#" class="hub-card">
+                <div>
+                    <h4 class="hub-card-title">Clientes</h4>
+                    <p class="hub-card-desc">Monitore a base de compradores, armazene novas informações de contato e
+                        consulte dados registrados.</p>
+                </div>
+                <span class="hub-card-action">Ver clientes &rarr;</span>
+            </a>
+
+            <a href="#" class="hub-card">
+                <div>
+                    <h4 class="hub-card-title">Pedidos / Vendas</h4>
+                    <p class="hub-card-desc">Consulte o histórico de transações estruturado diretamente no banco SQLite,
+                        adicione novas vendas e mude status.</p>
+                </div>
+                <span class="hub-card-action">Visualizar vendas &rarr;</span>
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

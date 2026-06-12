@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiu Cosmetics - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #0044cc 0%, #001133 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            display: flex;
+            width: 1000px;
+            max-width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Lado Esquerdo - Banner */
+        .login-banner {
+            flex: 1;
+            background-color: #002266;
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Elemento decorativo circular de fundo */
+        .login-banner::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+
+        .brand-name {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0066ff;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .banner-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .banner-text {
+            font-size: 14px;
+            color: #a3b8cc;
+            line-height: 1.6;
+        }
+
+        /* Lado Direito - Formulário */
+        .login-form-area {
+            width: 450px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #002266;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: #002266;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            background-color: #fff;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #0066ff;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .forgot-password {
+            align-self: flex-end;
+            color: #0066ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: -10px;
+            margin-bottom: 30px;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            background: linear-gradient(90deg, #003399 0%, #0066ff 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            text-align: center;
+            text-decoration: none;
+            margin-bottom: 24px;
+        }
+
+        .btn-login:hover {
+            opacity: 0.95;
+        }
+
+        .signup-text {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .signup-text a {
+            color: #0066ff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-banner">
+            <div class="brand-name">JIU COSMETICS</div>
+            <h1 class="banner-title">Beleza e força no estilo Jiu-Jitsu</h1>
+            <p class="banner-text">Entre na sua conta e descubra cosméticos inspirados na disciplina, energia e
+                confiança do universo do Jiu-Jitsu.</p>
+        </div>
+
+        <div class="login-form-area">
+            <div class="form-header">
+                <h2>Login</h2>
+                <p>Acesse sua conta</p>
+            </div>
+
+            <form id="loginForm" method="POST" action="/login">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" placeholder="Digite seu email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" id="senha" placeholder="Digite sua senha" required>
+                </div>
+
+                <a href="#" class="forgot-password">Esqueceu a senha?</a>
+
+                <button type="submit" class="btn-login">Entrar</button>
+
+                <p class="signup-text">Não possui conta? <a href="#">Criar conta</a></p>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

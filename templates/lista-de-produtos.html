@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Produto - Jiu Cosmetics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f4f6fa;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            background-color: #002266;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 0;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            padding: 0 24px;
+            margin-bottom: 40px;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 16px;
+        }
+
+        .nav-links li {
+            margin-bottom: 8px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 14px 16px;
+            color: #a3b8cc;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item.active {
+            background-color: #0066ff;
+            color: white;
+        }
+
+        .logout {
+            margin: 0 16px;
+            padding: 14px;
+            background-color: #0066ff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .logout:hover {
+            background-color: #0052cc;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 40px 60px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .title h2 {
+            color: #002266;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .title p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .admin {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #0066ff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        /* BANNER */
+
+        .banner {
+            background: linear-gradient(135deg, #002266 0%, #0044cc 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 34, 102, 0.15);
+        }
+
+        .banner h3 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            color: #c7d6ff;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .card h3 {
+            color: #002266;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+        }
+
+        /* ALERT */
+
+        .alert {
+            background: #d8ffe1;
+            color: #006400;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        .group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .group label {
+            color: #002266;
+            font-weight: 600;
+        }
+
+        .group input,
+        .group textarea {
+            padding: 15px;
+            border: 1px solid #d9e2f1;
+            border-radius: 12px;
+            background: #f8faff;
+            outline: none;
+            transition: .3s;
+        }
+
+        .group input:focus,
+        .group textarea:focus {
+            border-color: #0066ff;
+            background: white;
+        }
+
+        .group textarea {
+            resize: none;
+            height: 150px;
+        }
+
+        /* BOTÕES */
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #0066ff;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #0052cc;
+        }
+
+        .secondary {
+            background: #edf3ff;
+            color: #002266;
+        }
+
+        .secondary:hover {
+            background: #dce8ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+                JIU <br>
+                COSMETICS
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="{{ url_for('inicio') }}" class="nav-item">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}" class="nav-item">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('cadastrar_produto') }}" class="nav-item active">
+                            Cadastrar produtos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('clientes') }}" class="nav-item">
+                            Cadastrar clientes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('vendas') }}" class="nav-item">
+                            Cadastrar vendas
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('visualizar_produtos') }}" class="nav-item">
+                            visualizar produtos </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+
+        <a href="{{ url_for('login') }}" class="logout">
+            Sair
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+
+            <div class="title">
+                <h2>Cadastro de Produtos</h2>
+                <p>Gerencie o estoque da Jiu Cosmetics</p>
+            </div>
+
+            <div class="admin">
+
+                <div class="avatar">
+                    {{ session['admin'][0] if session.get('admin') else 'A' }}
+                </div>
+
+                <div>
+                    <strong>
+                        {{ session['admin'] if session.get('admin') else 'Administrador' }}
+                    </strong>
+                    <p>Administrador</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <section class="banner">
+
+            <h3>Novo Produto</h3>
+
+            <p>
+                Cadastre novos produtos para manter o estoque atualizado.
+                Informe corretamente nome, preço, quantidade e descrição.
+            </p>
+
+        </section>
+
+        <div class="card">
+
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+            {% for categoria, mensagem in mensagens %}
+            <div class="alert">
+                {{ mensagem }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <h3>Informações do Produto</h3>
+            <p>Preencha os dados abaixo.</p>
+
+            <form action="{{ url_for('cadastrar_produto') }}" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="group">
+                        <label>Nome do Produto</label>
+                        <input type="text" name="nome" required>
+                    </div>
+
+                    <div class="group">
+                        <label>Preço</label>
+                        <input type="number" step="0.01" name="preco" required>
+                    </div>
+
+                    <div class="group">
+                        <label>Quantidade</label>
+                        <input type="number" name="quantidade" required>
+                    </div>
+
+                    <div class="group full">
+                        <label>Descrição</label>
+                        <textarea name="descricao" required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+
+                    <button type="submit" class="btn primary">
+                        Salvar Produto
+                    </button>
+
+                    <button type="reset" class="btn secondary">
+                        Limpar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

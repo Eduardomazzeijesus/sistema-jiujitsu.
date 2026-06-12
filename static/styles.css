@@ -1,0 +1,84 @@
+* {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    background-color: #e63946;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #c1121f;
+}
+
+.tabela {
+    background-color: #1c1c1c;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.tabela h2 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+th {
+    background-color: #222;
+}
+
+.deletar {
+    text-decoration: none;
+    color: red;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+}
+
+.login-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background-color: #1c1c1c;
+    padding: 40px;
+    border-radius: 10px;
+    width: 350px;
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #e63946;
+}
